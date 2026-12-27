@@ -163,12 +163,13 @@ def quiz(cid):
         return error("Not available.", 404)
 
     allowed = {
-        item["id"]
-        for item in engine.learning_path(
-            s["goal"],
-            get_scores(s["email"])
-        )
-    }
+    item["id"]
+    for item in engine.learning_path(
+        s["goal"],
+        get_scores(s["email"])
+    )
+    if item["status"] != "locked"
+}
 
     if cid not in allowed:
         return error("This concept is not in your selected subject.", 403)
@@ -197,6 +198,7 @@ def submit(cid):
             s["goal"],
             get_scores(s["email"])
         )
+        if item["status"] != "locked"
     }
 
     if cid not in allowed:
