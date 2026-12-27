@@ -1,0 +1,71 @@
+body{font:16px system-ui,sans-serif;background:#f4f6fb;color:#1c2333;margin:0}
+main{max-width:720px;margin:auto;padding:20px}
+input,button{font:inherit;padding:10px;border-radius:6px;border:1px solid #bcc3d6}
+#login{display:grid;gap:10px}button{background:#3346c9;color:#fff;cursor:pointer}
+.card{background:#fff;padding:14px;border-radius:8px;margin:10px 0;border-left:6px solid #3346c9}
+.mastered{border-color:#1e8a4c}.revise{border-color:#c77700}.locked{border-color:#999;opacity:.65}
+progress{width:100%}a{margin-right:12px}label{display:block}#msg{color:#b00020}
+
+/* Knowledge Graph */
+#knowledge-graph {
+    margin-top: 30px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+.graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+#graph-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+}
+
+.graph-node {
+    min-width: 150px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f4f6fb;
+    border-left: 5px solid #999;
+}
+
+.graph-node p {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.graph-node.mastered {
+    border-color: #1e8a4c;
+    background: #e5f7ec;
+}
+
+.graph-node.ready {
+    border-color: #2563eb;
+    background: #eaf1ff;
+}
+
+.graph-node.locked {
+    border-color: #999;
+    background: #f0f0f0;
+}
+
+.graph-node.revise {
+    border-color: #c77700;
+    background: #fff3df;
+}
+
+.graph-edge {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3346c9;
+    padding: 5px;
+}

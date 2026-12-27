@@ -1,0 +1,52 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Adaptive Learn AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+    <h1>Adaptive Learn AI</h1>
+
+    <form id="login">
+        <input name="name" placeholder="Name (new students)">
+
+        <input name="email" type="email"
+               placeholder="Email" required>
+
+        <input name="password" type="password"
+               placeholder="Password (6+ characters)" required>
+
+        <label for="goal">Choose your learning subject:</label>
+        <select name="goal" id="goal" required>
+            <option value="">Loading subjects...</option>
+        </select>
+
+        <button type="submit">Start learning</button>
+    </form>
+
+    <p id="msg" role="alert"></p>
+    <section id="dash"></section>
+
+    <section id="knowledge-graph">
+        <h2>My Learning Knowledge Graph</h2>
+
+        <div class="graph-legend">
+            <span>🟢 Mastered</span>
+            <span>🔵 Ready</span>
+            <span>⚪ Locked</span>
+            <span>🟠 Revise</span>
+        </div>
+
+        <div id="graph-container">
+            <p>Complete login to view your learning graph.</p>
+        </div>
+    </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
