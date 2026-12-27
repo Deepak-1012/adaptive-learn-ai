@@ -34,6 +34,32 @@ def run(sql, args=()):
         con.close()
 
 
+
 def init():
-    run("CREATE TABLE IF NOT EXISTS students (email VARCHAR(190) PRIMARY KEY, name VARCHAR(100), password VARCHAR(255), goal VARCHAR(255))")
-    run("CREATE TABLE IF NOT EXISTS results (email VARCHAR(190), concept VARCHAR(20), score INT, PRIMARY KEY (email, concept))")
+    run("""
+        CREATE TABLE IF NOT EXISTS students (
+            email VARCHAR(190) PRIMARY KEY,
+            name VARCHAR(100),
+            password VARCHAR(255),
+            goal VARCHAR(255)
+        )
+    """)
+
+    run("""
+        CREATE TABLE IF NOT EXISTS results (
+            email VARCHAR(190),
+            concept VARCHAR(20),
+            score INT,
+            PRIMARY KEY (email, concept)
+        )
+    """)
+
+    run("""
+        CREATE TABLE IF NOT EXISTS quiz_attempts (
+            id BIGINT PRIMARY KEY AUTO_INCREMENT,
+            email VARCHAR(190),
+            concept VARCHAR(20),
+            score INT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)

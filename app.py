@@ -229,9 +229,12 @@ def submit(cid):
         "REPLACE INTO results VALUES (?,?,?)",
         (s["email"], cid, score)
     )
-
+    db.run(
+    "INSERT INTO quiz_attempts (email, concept, score) VALUES (?,?,?)",
+    (s["email"], cid, score)
+)
     return state(student())
 
-
+   
 if __name__ == "__main__":
     app.run(debug=True)
